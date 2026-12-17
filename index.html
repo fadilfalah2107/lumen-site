@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen</title>
+<meta name="claude:search" content="Halaman perkenalan Lumen, ekstensi Chrome yang memberi tema kaca, kendali iklan, mode privasi dan batas waktu harian untuk YouTube, Instagram, Threads, Facebook, WhatsApp Web, TikTok, Telegram Web dan Google Drive. Pengunjung bisa mencoba preset suasana pada pratinjau browser, memainkan Studio, membuka buram Mode Privasi dan menyapa maskot Lumi. Tampilannya gelap berkaca dengan gradien hangat, mirip landing page produk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0b0a;--ink:#f1eee9;--mut:#a9a29a;--line:rgba(255,255,255,.1);--lime:#c6f432;--amber:#e0a458;--glass:20,20,24;
+  --ember:radial-gradient(120% 80% at 12% 0%,#6b2f12 0%,transparent 58%),radial-gradient(90% 70% at 100% 100%,#3d1a2e 0%,transparent 55%),#0e0b0a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px);font-weight:700}
+h2{font-size:clamp(30px,3.8vw,46px);font-weight:700}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.lede{font-size:18px;color:var(--mut);max-width:58ch;margin-top:18px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font:600 15px/1 Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.1)}
+.btn.go{background:var(--lime);color:#121506;border-color:transparent;box-shadow:0 10px 34px rgba(198,244,50,.28)}
+.btn.go:hover{background:#d4ff4a}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+kbd{display:inline-block;min-width:2em;padding:3px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.2);border-bottom-width:3px;background:rgba(255,255,255,.06);font:600 13px/1.4 Inter,sans-serif;text-align:center}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;padding-inline:max(5vw,16px);background:rgba(14,11,10,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.mark svg{width:30px;height:30px;filter:drop-shadow(0 0 6px rgba(198,244,50,.5))}
+.mark span{display:flex;flex-direction:column;gap:4px;font:300 15px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.34em}
+.mark small{font-size:7px;font-weight:600;letter-spacing:.42em;opacity:.6;white-space:nowrap}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mut)}nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:860px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--ember);padding-bottom:clamp(48px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.sites-inline{margin-top:28px;font-size:14px;color:var(--mut)}
+.sites-inline b{color:var(--ink);font-weight:500}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* browser mock */
+.mock{--bd:var(--ember);--g:20,20,24;--tx:#ececee;--mu:#9a9aa3;--ln:rgba(255,255,255,.09);--ac:#e0a458;--blur:18px;--rad:16px;
+  border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4);background:#1a1a1d}
+.chrome{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232326;border-bottom:1px solid #000}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#4a4a4f}
+.dots i:first-child{background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.url{flex:1;padding:5px 12px;border-radius:999px;background:#151517;color:#9a9aa3;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url b{color:#d6d3cd;font-weight:500}
+.screen{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px;background:var(--bd);color:var(--tx);transition:background .5s;min-height:400px}
+.panel{background:rgba(var(--g),.62);border:1px solid var(--ln);border-radius:var(--rad);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
+.rail{padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.rail span{display:block;height:28px;border-radius:9px;padding:0 10px;font-size:12.5px;line-height:28px;color:var(--mu);white-space:nowrap;overflow:hidden}
+.rail span:first-child{background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--tx)}
+.main{display:flex;flex-direction:column;gap:14px}
+.today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;padding:16px 18px}
+.today small{display:block;font-size:12px;color:var(--mu)}
+.today .hi{font:600 clamp(19px,2.2vw,26px)/1.1 Sora,sans-serif;margin-top:6px}
+.today .hi em{font-style:italic;color:var(--ac)}
+.today .clock{font:300 clamp(38px,5vw,58px)/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em;margin-top:8px}
+.today ul{list-style:none;margin:10px 0 0;padding:0;font-size:13px}
+.today li{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--ln)}
+.today li b{font-weight:500;color:var(--ac);min-width:5em}
+.today .pet{width:86px;height:86px}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vid{padding:8px}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:calc(var(--rad) - 6px)}
+.vid:first-child .thumb{box-shadow:0 0 38px color-mix(in srgb,#ff8a3d 55%,transparent)}
+.thumb::after{content:"";position:absolute;right:6px;bottom:6px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.6);font-size:10px;color:#fff}
+.vid p{font-size:12px;line-height:1.35;margin:8px 2px 2px;color:var(--tx)}
+.vid p+p{margin-top:2px;color:var(--mu);font-size:11px}
+@media(max-width:560px){.screen{grid-template-columns:minmax(0,1fr)}.rail{display:none}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.vid:nth-child(3){display:none}.today .pet{width:64px;height:64px}}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.presets button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.presets button i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.presets button[aria-pressed=true]{border-color:var(--lime);background:rgba(198,244,50,.1)}
+.presets-label{font-size:14px;color:var(--mut);margin-top:18px}
+
+/* sites */
+.sites{background:#111113}
+.sites .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:40px}
+@media(max-width:800px){.sites .head{grid-template-columns:minmax(0,1fr)}}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.grid8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid8{grid-template-columns:minmax(0,1fr)}}
+.site{position:relative;padding:22px 20px 20px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,#17171a),#141416 70%);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.site::before{content:"";position:absolute;inset:-40% -30% auto auto;width:160px;height:160px;border-radius:50%;background:var(--c);opacity:.22;filter:blur(40px)}
+.site .glyph{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--c);color:#111;font:700 18px Sora,sans-serif;margin-bottom:16px}
+.site h3{position:relative}
+.site code{display:block;font:500 12.5px/1.4 "JetBrains Mono",monospace;color:var(--mut);margin:4px 0 12px;overflow-wrap:anywhere}
+.site p{position:relative;font-size:14.5px;color:#cfcac3}
+
+/* feature bands */
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.feat.flip .wrap>:first-child{order:2}
+@media(max-width:900px){.feat .wrap{grid-template-columns:minmax(0,1fr)}.feat.flip .wrap>:first-child{order:0}}
+.points{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.points li{padding-left:18px;position:relative;color:#d9d4cc}
+.points li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--dot,var(--lime))}
+.points b{color:var(--ink);font-weight:600}
+.studio{--dot:#8ea6de;background:radial-gradient(100% 80% at 85% 0%,#0f5161 0%,transparent 60%),radial-gradient(80% 60% at 0% 100%,#17335a 0%,transparent 62%),#061017}
+.privacy{--dot:#a8d08d;background:radial-gradient(110% 80% at 50% -10%,#33452a 0%,transparent 62%),radial-gradient(70% 50% at 100% 100%,#1d2b25 0%,transparent 60%),#0b0e0a}
+.focus{--dot:#f0a27a;background:linear-gradient(168deg,#17122b 0%,#33203f 42%,#7d4136 78%,#b7704a 100%)}
+.lumi{--dot:var(--lime);background:radial-gradient(120% 90% at 50% -20%,#1c2c52 0%,transparent 62%),radial-gradient(60% 50% at 100% 100%,#121a30 0%,transparent 60%),#070a12}
+
+/* studio demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:560px){.demo{grid-template-columns:minmax(0,1fr)}}
+.st{padding:16px;border-radius:18px;background:rgba(13,17,26,.86);border:1px solid rgba(190,210,255,.14);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.st header{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#8b94a7;margin-bottom:12px}
+.st header b{color:#e8ecf3;font:600 14px Sora,sans-serif}
+.tabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:rgba(255,255,255,.05);margin-bottom:14px;font-size:12.5px}
+.tabs span{flex:1;text-align:center;padding:6px 0;border-radius:8px;color:#8b94a7}.tabs span:first-child{background:rgba(255,255,255,.1);color:#e8ecf3}
+.row{display:grid;gap:8px;padding:10px 0;border-top:1px solid rgba(190,210,255,.1);font-size:13.5px;color:#c9d0dc}
+.row>div{display:flex;justify-content:space-between;gap:8px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.seg button,.sw button{min-height:36px;border-radius:9px;border:1px solid rgba(190,210,255,.14);background:rgba(255,255,255,.04);color:#c9d0dc;font:500 12.5px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#e8ecf3;color:#0a0d13}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:30px;min-height:30px;height:30px;border-radius:50%;padding:0;background:var(--c)}
+.sw button[aria-pressed=true]{outline:2px solid #e8ecf3;outline-offset:2px}
+input[type=range]{width:100%;accent-color:#8ea6de;height:28px}
+.prev{--g:20,20,24;--tx:#ececee;--mu:#9a9aa3;--ln:rgba(255,255,255,.09);--ac:#e0a458;--blur:18px;--rad:16px;
+  position:relative;padding:16px;border-radius:18px;min-height:100%;background:radial-gradient(90% 70% at 0% 0%,#3d1114 0%,transparent 56%),radial-gradient(70% 60% at 100% 100%,#1c1622 0%,transparent 60%),#0d0d0f;color:var(--tx);overflow:hidden;transition:background .4s}
+.prev.light{background:radial-gradient(100% 70% at 0% 0%,#f6e2c2 0%,transparent 60%),radial-gradient(80% 60% at 100% 100%,#e3d6ef 0%,transparent 60%),#efebe4}
+.prev .blob{position:absolute;width:140px;height:140px;border-radius:50%;background:var(--ac);opacity:.55;top:30px;right:-20px;filter:blur(2px)}
+.prev .panel{position:relative;padding:14px;margin-top:10px}
+.prev .thumb{background:linear-gradient(135deg,var(--ac),#2b2b30)}
+.prev h4{margin:10px 0 4px;font:600 14px/1.3 Sora,sans-serif}
+.prev small{color:var(--mu);font-size:12px}
+.prev .chip{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:var(--ac);color:#111;font-size:12px;font-weight:600}
+
+/* privacy demo */
+.chat{padding:10px;border-radius:20px;background:rgba(19,24,18,.8);border:1px solid rgba(220,240,200,.12);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.chat .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 14px;font-size:14px}
+.chat .bar b{font:600 15px Sora,sans-serif}
+.toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:14px;color:#c8d0bf}
+.toggle input{appearance:none;width:46px;height:26px;border-radius:999px;background:#3a4136;position:relative;cursor:pointer;margin:0;transition:background .2s}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle input:checked{background:#7fb35a}.toggle input:checked::after{transform:translateX(20px)}
+.msg{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:14px;cursor:default}
+.msg:hover,.msg:focus-within{background:rgba(255,255,255,.05)}
+.msg .av{width:44px;height:44px;border-radius:50%;background:var(--c)}
+.msg b{display:block;font-weight:600;font-size:15px}
+.msg span{display:block;color:#a6ae9c;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg time{font-size:12px;color:#8d9584;align-self:start;padding-top:4px}
+.blur .msg :is(.av,b,span){filter:blur(7px);transition:filter .2s}
+.blur .msg:is(:hover,:focus) :is(.av,b,span){filter:none}
+
+/* focus demo */
+.fbox{border-radius:20px;overflow:hidden;background:rgba(23,18,43,.55);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.fbox .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.fbox .body{padding:16px}
+.meters{display:grid;gap:10px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:13.5px}
+.meter .track{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.meter .track i{display:block;height:100%;border-radius:inherit;background:#f0a27a}
+.meter.over .track i{background:#ff6b5a}
+.meter em{font-style:normal;color:#d8cbd6;text-align:right;font-variant-numeric:tabular-nums}
+.remind{margin-top:16px;padding:16px;border-radius:16px;background:rgba(14,11,10,.75);border:1px solid rgba(255,255,255,.12)}
+.remind p{font-size:15px}.remind p+p{color:#bfb3bc;font-size:14px;margin-top:6px}
+.remind .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.remind .btn{min-height:44px;font-size:14px}
+.fbox.on .meters{display:none}
+.calm{display:none;text-align:center;padding:26px 10px}
+.fbox.on .calm{display:block}
+.calm .clock{font:300 56px/1 "JetBrains Mono",monospace}
+.calm p{color:#d8cbd6;margin-top:10px}
+
+/* lumi */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:20px 16px 24px;min-height:380px;border-radius:28px;background:radial-gradient(60% 55% at 50% 60%,rgba(198,244,50,.12),transparent 70%)}
+.stage .pet{width:min(260px,64vw);height:auto;cursor:pointer}
+.bubble{max-width:min(330px,100%);padding:12px 16px;border-radius:16px;background:rgba(20,20,24,.9);border:1px solid var(--line);font-size:15px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.bubble b{display:block;color:var(--lime);font-size:13px;margin-bottom:2px}
+.moods{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.moods button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.moods button[aria-pressed=true]{border-color:var(--lime);background:rgba(198,244,50,.12)}
+
+/* keys */
+.keys{background:#111113}
+.keys .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.keys .wrap{grid-template-columns:minmax(0,1fr)}}
+.klist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.klist li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.klist li span:last-child{color:#d9d4cc}
+.klist kbd+kbd{margin-left:6px}
+
+/* install (paper) */
+.install{background:radial-gradient(100% 70% at 0% 0%,#f6e2c2 0%,transparent 60%),radial-gradient(80% 60% at 100% 100%,#e3d6ef 0%,transparent 60%),#efebe4;color:#1b1a18}
+.install .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.install .wrap{grid-template-columns:minmax(0,1fr)}}
+.install .lede{color:#5d5952}
+.install .btn{background:#1b1a18;color:#f2efe9;border-color:transparent}
+.install .btn.alt{background:transparent;color:#1b1a18;border-color:rgba(40,30,10,.25)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(40,30,10,.1)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#1b1a18;color:#c6f432;font:700 16px Sora,sans-serif}
+.steps b{font-weight:600}
+.steps code{font:500 14px "JetBrains Mono",monospace;background:rgba(40,30,10,.08);padding:1px 6px;border-radius:6px}
+
+/* privacy facts */
+.trust{background:var(--ember)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{padding:22px;border-radius:18px;background:rgba(20,20,24,.55);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fact strong{display:block;font:700 clamp(36px,4vw,52px)/1 Sora,sans-serif;color:var(--amber)}
+.fact p{margin-top:10px;color:#d9d4cc;font-size:15px}
+
+footer{padding:40px max(5vw,16px);background:#0a0808;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+footer a{color:var(--ink)}
+
+/* Lumi, from lumen/shared/pet-art.js */
+.pet { display: block; overflow: visible; user-select: none; -webkit-user-select: none; --glow: #c6f432; --face: #08090a; --band: #1b1c1e; }
+.whole, .body, .lids { transform-box: view-box; }
+.whole { transform-origin: 32px 59px; filter: drop-shadow(0 1.5px 3px rgba(0,0,0,.4)); }
+.body { transform-origin: 32px 59px; animation: breathe 3.8s ease-in-out infinite; }
+.sleep .body { animation-duration: 6s; }
+.watch :is(.body, .rim) { animation: none; } /* a looping SVG filter repaints every frame; still while a video plays */
+@keyframes breathe { 50% { transform: scale(1.025, .97); } }
+.cloth { fill: url(#lm-pet-cloth); }
+.edge { stroke: rgba(0, 0, 0, .2); stroke-width: .6; } /* keeps the white hood readable on light pages */
+.fold { fill: none; stroke: #b9b5ae; stroke-width: .7; stroke-linecap: round; opacity: .8; }
+.feet { fill: var(--face); }
+.rim { fill: var(--glow); filter: blur(.9px); animation: glow 3.2s ease-in-out infinite; }
+.face { fill: url(#lm-pet-face); }
+.rimlight { fill: none; stroke: var(--glow); stroke-width: 1.4; stroke-linecap: round; opacity: .55; filter: blur(.8px); }
+.band { fill: none; stroke: url(#lm-pet-band); stroke-width: 3.6; stroke-linecap: round; }
+.band-hi { fill: none; stroke: #4a4c50; stroke-width: .8; stroke-linecap: round; opacity: .7; }
+.cup { fill: var(--band); } .cup-ring { fill: #dcd9d3; } .cup-in { fill: #111214; }
+.lit { fill: var(--glow); filter: drop-shadow(0 0 1.6px var(--glow)); }
+.mark { fill: #1b1c1e; }
+.sleep .rim { animation-duration: 6s; opacity: .55; }
+@keyframes glow { 50% { opacity: .78; } }
+.eyes { transition: transform .22s ease-out; }
+.lids { transform-origin: 32px 30px; transition: transform .08s ease-in; }
+.blink .lids { transform: scaleY(.12); }
+.e { display: none; fill: none; stroke: var(--glow); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+filter: drop-shadow(0 0 1.4px var(--glow)) drop-shadow(0 0 4px color-mix(in srgb, var(--glow) 60%, transparent)); }
+.e-dots, .e-love { fill: var(--glow); stroke: none; }
+.e-happy { display: inline; }
+:is(.watch, .worry, .sleep, .hop, .love) .e-happy { display: none; }
+:is(.watch, .worry) .e-dots { display: inline; }
+.sleep .e-sleep { display: inline; }
+.hop .e-squint { display: inline; }
+.love .e-love { display: inline; }
+:is(.hop, .love) :is(.e-dots, .e-sleep) { display: none; }
+.love .e-squint { display: none; }
+.fx { fill: none; stroke: var(--glow); stroke-width: 1.6; stroke-linecap: round; opacity: 0;
+filter: drop-shadow(0 0 2px var(--glow)); transition: opacity .2s; }
+:is(.hop, .love) .sparks, .worry .bang { opacity: 1; }
+.bang { fill: var(--glow); stroke: none; font: 800 10px/1 system-ui, sans-serif; }
+.shadow { fill: rgba(0,0,0,.3); transform-box: fill-box; transform-origin: center; }
+.hop .whole { animation: hop .62s cubic-bezier(.3,.7,.4,1); }
+.hop .shadow { animation: shrink .62s cubic-bezier(.3,.7,.4,1); }
+@keyframes hop { 0% { transform: scale(1.06,.93); } 35% { transform: translateY(-10px) scale(.95,1.06); }
+62% { transform: translateY(0) scale(1.07,.93); } 82% { transform: scale(.98,1.02); } }
+@keyframes shrink { 35% { transform: scale(.7); opacity: .6; } }
+.zz { font: 800 9px/1 system-ui, sans-serif; fill: var(--glow); opacity: 0; }
+.sleep .zz { animation: zz 2.8s ease-in-out infinite; }
+.sleep .zz + .zz { animation-delay: 1.4s; }
+@keyframes zz { 0% { opacity: 0; transform: translate(0, 4px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(6px, -9px); } }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Lumen"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="10" y1="6" x2="54" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ecff8a"/><stop offset=".45" stop-color="#c6f432"/><stop offset="1" stop-color="#8fcc12"/></linearGradient></defs><path fill="url(#lg)" d="M14 38.6V12.8C14 7.6 19.6 4.9 24 7.5L54.4 26C57.9 28.1 57.9 33.1 54.5 35.2C44.2 43 29.5 51 7.5 54.8 25.2 47.3 37.5 40 47 30.9L23.5 16.7C22.6 16.2 21.7 16.8 21.7 17.8V32.4C21.7 37 18.3 40.6 14.8 41.4Z"/></svg><span>LUMEN<small>WATCH DIFFERENTLY.</small></span></a>
+    <div class="links"><a href="#situs">Situs</a><a href="#studio">Studio</a><a href="#privasi">Privasi</a><a href="#fokus">Fokus</a><a href="#lumi">Lumi</a></div>
+    <a class="btn go" href="#pasang">Pasang gratis</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Web yang lebih tenang, dengan caramu.</h1>
+      <p class="lede">Lumen adalah ekstensi Chrome yang merombak delapan situs harianmu: tema kaca, iklan dan distraksi disingkirkan, nama dan pesan dibuat buram, plus pengingat waktu yang tidak memaksa.</p>
+      <div class="cta">
+        <a class="btn go" href="#pasang">Pasang Lumen</a>
+        <a class="btn" href="lumen-1.2.0.zip" download>Unduh zip (110 KB)</a>
+      </div>
+      <p class="sites-inline"><b>YouTube</b> · <b>Instagram</b> · <b>Threads</b> · <b>Facebook</b> · <b>WhatsApp Web</b> · <b>TikTok</b> · <b>Telegram Web</b> · <b>Google Drive</b></p>
+    </div>
+    <div>
+      <div class="mock" id="mock">
+        <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b>youtube.com</b> · Lumen aktif</span></div>
+        <div class="screen">
+          <div class="rail panel"><span>Beranda</span><span>Subscription</span><span>Histori</span><span>Playlist</span><span>Tonton nanti</span></div>
+          <div class="main">
+            <div class="today panel">
+              <div>
+                <small id="date">Kamis, 17 Desember</small>
+                <p class="hi"><span id="greet">Selamat siang</span>, <em>kamu.</em></p>
+                <p class="clock" id="clock">13:26</p>
+                <ul><li><b>Hari ini</b><span>42 menit</span></li><li><b>Niat</b><span>Belajar desain 30 menit, lalu tidur</span></li></ul>
+              </div>
+              <svg class="pet" viewBox="0 0 64 64" role="img"><defs><radialGradient id="lm-pet-hood" cx="34%" cy="22%" r="85%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ebe8e2"/><stop offset="1" stop-color="#a8a49d"/></radialGradient><linearGradient id="lm-pet-cloth" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fbfaf7"/><stop offset=".55" stop-color="#e3dfd8"/><stop offset="1" stop-color="#aaa69f"/></linearGradient><linearGradient id="lm-pet-sleeve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6e0"/><stop offset="1" stop-color="#a29e97"/></linearGradient><radialGradient id="lm-pet-lip" cx="50%" cy="56%" r="58%"><stop offset=".78" stop-color="#9f9b94"/><stop offset="1" stop-color="#f1eee8"/></radialGradient><radialGradient id="lm-pet-face" cx="42%" cy="30%" r="75%"><stop offset="0" stop-color="#1a1b1e"/><stop offset="1" stop-color="#040405"/></radialGradient><radialGradient id="lm-pet-cup" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#3a3c41"/><stop offset="1" stop-color="#0d0e10"/></radialGradient><linearGradient id="lm-pet-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9c9891"/></linearGradient><linearGradient id="lm-pet-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3c41"/><stop offset="1" stop-color="#121315"/></linearGradient></defs><ellipse class="shadow" cx="32" cy="61" rx="15" ry="2.5"/><g class="whole"><g class="body"><rect class="feet" x="23" y="55.2" width="7.8" height="4.6" rx="2.3"/><rect class="feet" x="33.2" y="55.2" width="7.8" height="4.6" rx="2.3"/><path class="cloth edge" d="M20 40C16.5 45 15.6 51.5 17 56q.6 1.5 2.2 1.5h25.6q1.6 0 2.2-1.5C48.4 51.5 47.5 45 44 40z"/><path fill="url(#lm-pet-sleeve)" d="M19.3 43.5c-2.6 3.6-3.6 8.4-2.8 12.6q.4 1.5 2 1.6l3.2.1c.6-4.2.4-8.6-.8-12.4z"/><path fill="url(#lm-pet-sleeve)" d="M44.7 43.5c2.6 3.6 3.6 8.4 2.8 12.6q-.4 1.5-2 1.6l-3.2.1c-.6-4.2-.4-8.6.8-12.4z"/><ellipse cx="32" cy="43.6" rx="11.5" ry="2.6" fill="#000" opacity=".22" style="filter:blur(1.2px)"/><path class="fold" d="M29.2 45.4v4.4M34.8 45.4v4.4"/><circle cx="29.2" cy="50.2" r=".7" fill="#9d9992"/><circle cx="34.8" cy="50.2" r=".7" fill="#9d9992"/><path class="mark" d="M30.5 50.6l4.4 2.6-4.4 2.6z"/><path class="edge" fill="url(#lm-pet-hood)" d="M32 4.5C45.5 4.5 53.5 14.5 53.5 27.5 53.5 38.5 45.5 45.5 32 45.5S10.5 38.5 10.5 27.5C10.5 14.5 18.5 4.5 32 4.5z"/><path class="rimlight" d="M14.2 17C11.6 21 10.6 25.5 10.9 30.6"/><ellipse cx="31.8" cy="29.8" rx="16.6" ry="14.8" fill="url(#lm-pet-lip)"/><ellipse class="rim" cx="31.6" cy="29.6" rx="15.1" ry="13.3"/><ellipse class="face" cx="32.3" cy="29.9" rx="13.7" ry="12"/><path d="M21.5 22.5C24.5 19.3 28.2 18 32.5 18" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".13"/><path class="band" d="M13.4 25C13.4 5.2 50.6 5.2 50.6 25"/><path class="band-hi" d="M18.2 12.6C25 7.6 39 7.6 45.8 12.6"/><circle cx="11.8" cy="30.5" r="6.7" fill="url(#lm-pet-cup)"/><circle cx="11.8" cy="30.5" r="5.5" fill="url(#lm-pet-ring)"/><circle class="cup-in" cx="11.8" cy="30.5" r="4.2"/><path class="lit" d="M10.3 27.8l4 2.7-4 2.7z"/><circle cx="52.2" cy="30.5" r="6.7" fill="url(#lm-pet-cup)"/><circle cx="52.2" cy="30.5" r="5.5" fill="url(#lm-pet-ring)"/><circle class="cup-in" cx="52.2" cy="30.5" r="4.2"/><path class="lit" d="M50.7 27.8l4 2.7-4 2.7z"/><g class="eyes"><g class="lids"><path class="e e-happy" d="M23.7 31.6Q27.3 25.9 30.9 31.6M33.7 31.6Q37.3 25.9 40.9 31.6"/><g class="e e-dots"><ellipse cx="27.3" cy="29.8" rx="2.3" ry="2.9"/><ellipse cx="37.3" cy="29.8" rx="2.3" ry="2.9"/></g><path class="e e-squint" d="M25 27.1l4.3 2.5L25 32.1M39.6 27.1l-4.3 2.5 4.3 2.5"/><path class="e e-sleep" style="stroke-width:1.8" d="M24.4 29.8q3 2.4 6 0M34.2 29.8q3 2.4 6 0"/><path class="e e-love" d="M27.3 32.7C24 30.5 24.2 27.3 26.1 27.1C26.900000000000002 27 27.3 27.7 27.3 28.3C27.3 27.7 27.7 27 28.5 27.1C30.400000000000002 27.3 30.6 30.5 27.3 32.7ZM37.3 32.7C34 30.5 34.199999999999996 27.3 36.099999999999994 27.1C36.9 27 37.3 27.7 37.3 28.3C37.3 27.7 37.699999999999996 27 38.5 27.1C40.4 27.3 40.599999999999994 30.5 37.3 32.7Z"/></g></g></g></g><path class="fx sparks" d="M47.6 9.6l1.9-3.6M51.2 12.6l3.6-1.6M52 16.6l3.9.2"/><text class="fx bang" x="49" y="13">!!</text><text class="zz" x="47" y="17">z</text><text class="zz" x="52" y="11">z</text></svg>
+            </div>
+            <div class="vids">
+              <div class="vid panel"><div class="thumb" style="background:linear-gradient(135deg,#ff8a3d,#7a2a52)"></div><p>Senja di pelabuhan tua</p><p>Kanal Jalan Pelan</p></div>
+              <div class="vid panel"><div class="thumb" style="background:linear-gradient(135deg,#3fb6a8,#1c2c52)"></div><p>Dasar tipografi dalam 12 menit</p><p>Ruang Rancang</p></div>
+              <div class="vid panel"><div class="thumb" style="background:linear-gradient(135deg,#c99ad0,#33203f)"></div><p>Lo-fi untuk fokus</p><p>Studio Malam</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="presets-label">Coba suasananya:</p>
+      <div class="presets" id="presets"></div>
+    </div>
+  </div>
+</header>
+
+<section class="sites band" id="situs">
+  <div class="wrap">
+    <div class="head">
+      <h2>Delapan situs, satu rasa yang sama.</h2>
+      <p class="lede" style="margin:0">Setiap situs punya modulnya sendiri dan pengaturannya disimpan terpisah. YouTube bisa gelap pekat, sementara Drive tetap terang.</p>
+    </div>
+    <div class="grid8" id="sites"></div>
+  </div>
+</section>
+
+<section class="feat studio band" id="studio">
+  <div class="wrap">
+    <div>
+      <h2>Atur tampilan langsung di halaman.</h2>
+      <p class="lede">Tekan <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd> dan Lumen Studio muncul di atas situs yang sedang kamu buka. Setiap perubahan langsung terlihat.</p>
+      <ul class="points">
+        <li><b>6 preset suasana</b>, 4 permukaan, 11 latar gradien, atau foto sendiri dengan redup, buram, dan butiran film.</li>
+        <li><b>Mode Sunting</b> (<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>E</kbd>): klik bagian mana pun, seperti player, kartu, atau bilah, untuk mengatur bagian itu saja.</li>
+        <li><b>Pemilih elemen</b>: klik sesuatu yang mengganggu untuk menyembunyikannya selamanya. Aturannya bisa diurungkan kapan saja.</li>
+      </ul>
+    </div>
+    <div class="demo">
+      <div class="st" aria-label="Contoh panel Lumen Studio">
+        <header><b>Lumen Studio</b><span>YouTube</span></header>
+        <div class="tabs"><span>Tampilan</span><span>Situs</span><span>Fokus</span></div>
+        <div class="row"><div><span>Permukaan</span></div><div class="seg" id="surf"></div></div>
+        <div class="row"><div><span>Aksen</span></div><div class="sw" id="acc"></div></div>
+        <div class="row"><div><span>Buram kaca</span><span id="blurv">18px</span></div><input id="blur" type="range" min="0" max="40" value="18" aria-label="Buram kaca"></div>
+        <div class="row"><div><span>Sudut</span><span id="radv">16px</span></div><input id="rad" type="range" min="0" max="24" value="16" aria-label="Kelengkungan sudut"></div>
+      </div>
+      <div class="prev" id="prev" aria-label="Pratinjau hasil pengaturan">
+        <div class="blob"></div>
+        <div class="panel"><div class="thumb" style="aspect-ratio:16/9"></div><h4>Cara membuat kopi tubruk yang pas</h4><small>Dapur Pagi · 3 hari lalu</small><br><span class="chip">Diputar berikutnya</span></div>
+        <div class="panel"><small>Kartu, menu, dan panel ikut berubah.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feat privacy flip band" id="privasi">
+  <div class="wrap">
+    <div>
+      <h2>Aman dibuka di tempat umum.</h2>
+      <p class="lede">Mode Privasi membuat nama, foto, dan isi pesan buram sampai kamu menunjuknya dengan kursor. Mode ini ada di WhatsApp Web, Telegram Web, dan Google Drive.</p>
+      <ul class="points">
+        <li><b>Arahkan kursor</b> ke satu baris untuk membacanya. Baris lain tetap buram.</li>
+        <li><b>Status, Saluran, Cerita, dan Meta AI</b> bisa disembunyikan dari daftar.</li>
+        <li><b>Di Drive</b>, nama berkas dan pratinjau ikut dibuat buram, dan tombol Gemini bisa disembunyikan.</li>
+      </ul>
+    </div>
+    <div class="chat blur" id="chat">
+      <div class="bar"><b>Chat</b><label class="toggle"><input type="checkbox" id="priv" checked> Mode Privasi</label></div>
+      <div id="msgs"></div>
+      <p class="note" style="padding:0 10px 6px">Nama dan pesan di sini hanya contoh.</p>
+    </div>
+  </div>
+</section>
+
+<section class="feat focus band" id="fokus">
+  <div class="wrap">
+    <div>
+      <h2>Waktumu tetap milikmu.</h2>
+      <p class="lede">Lumen menghitung waktu hanya saat tab sedang dilihat. Kalau batas harian terlewati, Lumen mengingatkan niatmu dengan tenang, tanpa mengunci situs.</p>
+      <ul class="points">
+        <li><b>Kartu Hari Ini</b>: sapaan, jam, durasi, dan niat hari ini dalam 5 gaya.</li>
+        <li><b>Mode Fokus</b> (<kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>F</kbd>) menyembunyikan beranda, sehingga yang tersisa hanya jam dan niatmu.</li>
+        <li><b>Batas per situs</b> bisa diatur sendiri. Kamu bisa menutup tab atau menambah 10 menit.</li>
+      </ul>
+    </div>
+    <div class="fbox" id="fbox">
+      <div class="top"><b style="font:600 15px Sora,sans-serif">Pemakaian hari ini</b><label class="toggle" style="color:#e4d8e2"><input type="checkbox" id="focus"> Mode Fokus</label></div>
+      <div class="body">
+        <div class="meters" id="meters"></div>
+        <div class="calm"><p class="clock" id="clock2">13:26</p><p>Niat: Belajar desain 30 menit, lalu tidur</p></div>
+        <div class="remind" id="remind">
+          <p>Waktu YouTube hari ini sudah <b id="ytm">64 menit</b> dari batas 60 menit.</p>
+          <p>Niatmu tadi: belajar desain 30 menit, lalu tidur.</p>
+          <div class="acts"><button class="btn go" type="button" id="close">Tutup tab</button><button class="btn" type="button" id="snooze">Tambah 10 menit</button></div>
+        </div>
+        <p class="note" style="color:#d8cbd6">Angka di sini hanya contoh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feat lumi flip band" id="lumi">
+  <div class="wrap">
+    <div>
+      <h2>Kenalan dengan Lumi.</h2>
+      <p class="lede">Teman kecil yang tinggal di pojok layar atau duduk di Kartu Hari Ini. Matanya mengikuti kursor, ia ikut menonton saat video diputar, dan tertidur kalau kamu lama diam.</p>
+      <ul class="points">
+        <li><b>Klik sekali</b> untuk mengobrol, <b>klik dua kali</b> untuk membuka Studio.</li>
+        <li><b>Seret</b> Lumi ke sisi kiri atau kanan layar.</li>
+        <li>Lumi memberi <b>pengingat halus</b> saat pemakaian mencapai 80% dari batas harian.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="stage" id="stage">
+        <div class="bubble" aria-live="polite"><b>Lumi</b><span id="say">Halo! Gerakkan kursor, aku ikut melihat.</span></div>
+        <svg class="pet" viewBox="0 0 64 64" role="img"><defs><radialGradient id="lm-pet-hood" cx="34%" cy="22%" r="85%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ebe8e2"/><stop offset="1" stop-color="#a8a49d"/></radialGradient><linearGradient id="lm-pet-cloth" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fbfaf7"/><stop offset=".55" stop-color="#e3dfd8"/><stop offset="1" stop-color="#aaa69f"/></linearGradient><linearGradient id="lm-pet-sleeve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6e0"/><stop offset="1" stop-color="#a29e97"/></linearGradient><radialGradient id="lm-pet-lip" cx="50%" cy="56%" r="58%"><stop offset=".78" stop-color="#9f9b94"/><stop offset="1" stop-color="#f1eee8"/></radialGradient><radialGradient id="lm-pet-face" cx="42%" cy="30%" r="75%"><stop offset="0" stop-color="#1a1b1e"/><stop offset="1" stop-color="#040405"/></radialGradient><radialGradient id="lm-pet-cup" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#3a3c41"/><stop offset="1" stop-color="#0d0e10"/></radialGradient><linearGradient id="lm-pet-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9c9891"/></linearGradient><linearGradient id="lm-pet-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3c41"/><stop offset="1" stop-color="#121315"/></linearGradient></defs><ellipse class="shadow" cx="32" cy="61" rx="15" ry="2.5"/><g class="whole"><g class="body"><rect class="feet" x="23" y="55.2" width="7.8" height="4.6" rx="2.3"/><rect class="feet" x="33.2" y="55.2" width="7.8" height="4.6" rx="2.3"/><path class="cloth edge" d="M20 40C16.5 45 15.6 51.5 17 56q.6 1.5 2.2 1.5h25.6q1.6 0 2.2-1.5C48.4 51.5 47.5 45 44 40z"/><path fill="url(#lm-pet-sleeve)" d="M19.3 43.5c-2.6 3.6-3.6 8.4-2.8 12.6q.4 1.5 2 1.6l3.2.1c.6-4.2.4-8.6-.8-12.4z"/><path fill="url(#lm-pet-sleeve)" d="M44.7 43.5c2.6 3.6 3.6 8.4 2.8 12.6q-.4 1.5-2 1.6l-3.2.1c-.6-4.2-.4-8.6.8-12.4z"/><ellipse cx="32" cy="43.6" rx="11.5" ry="2.6" fill="#000" opacity=".22" style="filter:blur(1.2px)"/><path class="fold" d="M29.2 45.4v4.4M34.8 45.4v4.4"/><circle cx="29.2" cy="50.2" r=".7" fill="#9d9992"/><circle cx="34.8" cy="50.2" r=".7" fill="#9d9992"/><path class="mark" d="M30.5 50.6l4.4 2.6-4.4 2.6z"/><path class="edge" fill="url(#lm-pet-hood)" d="M32 4.5C45.5 4.5 53.5 14.5 53.5 27.5 53.5 38.5 45.5 45.5 32 45.5S10.5 38.5 10.5 27.5C10.5 14.5 18.5 4.5 32 4.5z"/><path class="rimlight" d="M14.2 17C11.6 21 10.6 25.5 10.9 30.6"/><ellipse cx="31.8" cy="29.8" rx="16.6" ry="14.8" fill="url(#lm-pet-lip)"/><ellipse class="rim" cx="31.6" cy="29.6" rx="15.1" ry="13.3"/><ellipse class="face" cx="32.3" cy="29.9" rx="13.7" ry="12"/><path d="M21.5 22.5C24.5 19.3 28.2 18 32.5 18" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".13"/><path class="band" d="M13.4 25C13.4 5.2 50.6 5.2 50.6 25"/><path class="band-hi" d="M18.2 12.6C25 7.6 39 7.6 45.8 12.6"/><circle cx="11.8" cy="30.5" r="6.7" fill="url(#lm-pet-cup)"/><circle cx="11.8" cy="30.5" r="5.5" fill="url(#lm-pet-ring)"/><circle class="cup-in" cx="11.8" cy="30.5" r="4.2"/><path class="lit" d="M10.3 27.8l4 2.7-4 2.7z"/><circle cx="52.2" cy="30.5" r="6.7" fill="url(#lm-pet-cup)"/><circle cx="52.2" cy="30.5" r="5.5" fill="url(#lm-pet-ring)"/><circle class="cup-in" cx="52.2" cy="30.5" r="4.2"/><path class="lit" d="M50.7 27.8l4 2.7-4 2.7z"/><g class="eyes"><g class="lids"><path class="e e-happy" d="M23.7 31.6Q27.3 25.9 30.9 31.6M33.7 31.6Q37.3 25.9 40.9 31.6"/><g class="e e-dots"><ellipse cx="27.3" cy="29.8" rx="2.3" ry="2.9"/><ellipse cx="37.3" cy="29.8" rx="2.3" ry="2.9"/></g><path class="e e-squint" d="M25 27.1l4.3 2.5L25 32.1M39.6 27.1l-4.3 2.5 4.3 2.5"/><path class="e e-sleep" style="stroke-width:1.8" d="M24.4 29.8q3 2.4 6 0M34.2 29.8q3 2.4 6 0"/><path class="e e-love" d="M27.3 32.7C24 30.5 24.2 27.3 26.1 27.1C26.900000000000002 27 27.3 27.7 27.3 28.3C27.3 27.7 27.7 27 28.5 27.1C30.400000000000002 27.3 30.6 30.5 27.3 32.7ZM37.3 32.7C34 30.5 34.199999999999996 27.3 36.099999999999994 27.1C36.9 27 37.3 27.7 37.3 28.3C37.3 27.7 37.699999999999996 27 38.5 27.1C40.4 27.3 40.599999999999994 30.5 37.3 32.7Z"/></g></g></g></g><path class="fx sparks" d="M47.6 9.6l1.9-3.6M51.2 12.6l3.6-1.6M52 16.6l3.9.2"/><text class="fx bang" x="49" y="13">!!</text><text class="zz" x="47" y="17">z</text><text class="zz" x="52" y="11">z</text></svg>
+      </div>
+      <div class="moods" id="moods"></div>
+    </div>
+  </div>
+</section>
+
+<section class="keys band" id="pintasan">
+  <div class="wrap">
+    <div>
+      <h2>Semua cukup dari keyboard.</h2>
+      <p class="lede">Pintasan didaftarkan lewat Chrome. Kalau ada yang bentrok, Lumen tetap mendengarkan langsung di halaman.</p>
+    </div>
+    <ul class="klist">
+      <li><span><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd></span><span>Buka atau tutup Lumen Studio</span></li>
+      <li><span><kbd>Alt</kbd><kbd>Shift</kbd><kbd>E</kbd></span><span>Masuk atau keluar Mode Sunting</span></li>
+      <li><span><kbd>Alt</kbd><kbd>Shift</kbd><kbd>F</kbd></span><span>Nyalakan atau matikan Mode Fokus</span></li>
+      <li><span><kbd>2×</kbd> klik Lumi</span><span>Buka Lumen Studio</span></li>
+      <li><span>Seret Lumi</span><span>Pindah ke sisi lain layar</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="install band" id="pasang">
+  <div class="wrap">
+    <div>
+      <h2>Pasang dalam satu menit.</h2>
+      <p class="lede">Lumen berjalan di Chrome, Edge, Brave, dan browser Chromium lain. Unduh paketnya, lalu muat sebagai ekstensi.</p>
+      <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+        <a class="btn" href="lumen-1.2.0.zip" download>Unduh lumen-1.2.0.zip</a>
+      </div>
+      <p class="note" style="color:#6c6861">Versi 1.2.0 · Manifest V3</p>
+    </div>
+    <ol class="steps">
+      <li><span><b>Ekstrak</b> <code>lumen-1.2.0.zip</code> ke sebuah folder.</span></li>
+      <li><span>Buka <code>chrome://extensions</code> (atau <code>edge://extensions</code>).</span></li>
+      <li><span>Nyalakan <b>Mode developer</b> di pojok kanan atas.</span></li>
+      <li><span>Klik <b>Muat yang belum dikemas</b>, lalu pilih folder hasil ekstrak.</span></li>
+      <li><span>Halaman sambutan terbuka. <b>Pilih suasana</b> dan nama panggilanmu, dan selesai.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="trust band">
+  <div class="wrap">
+    <h2>Semuanya tersimpan di perangkatmu.</h2>
+    <p class="lede">Tanpa akun, tanpa analytics, dan tanpa koneksi keluar. Pengaturan bisa kamu ekspor ke berkas JSON dan impor lagi kapan saja.</p>
+    <div class="facts">
+      <div class="fact"><strong>0</strong><p>akun yang perlu dibuat</p></div>
+      <div class="fact"><strong>0</strong><p>pelacak dan skrip luar</p></div>
+      <div class="fact"><strong>1</strong><p>izin khusus: <code>storage</code> lokal</p></div>
+      <div class="fact"><strong>8</strong><p>situs, masing-masing dengan pengaturan sendiri</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Lumen" style="color:var(--ink)"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#c6f432" d="M14 38.6V12.8C14 7.6 19.6 4.9 24 7.5L54.4 26C57.9 28.1 57.9 33.1 54.5 35.2C44.2 43 29.5 51 7.5 54.8 25.2 47.3 37.5 40 47 30.9L23.5 16.7C22.6 16.2 21.7 16.8 21.7 17.8V32.4C21.7 37 18.3 40.6 14.8 41.4Z"/></svg><span>LUMEN<small>WATCH DIFFERENTLY.</small></span></a>
+    <span>Lumen 1.2.0 · Ekstensi Chrome Manifest V3</span>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PRESETS=[
+  {n:"Bara malam",bd:"radial-gradient(120% 80% at 12% 0%,#6b2f12 0%,transparent 58%),radial-gradient(90% 70% at 100% 100%,#3d1a2e 0%,transparent 55%),#0e0b0a",g:"20,20,24",tx:"#ececee",mu:"#9a9aa3",ln:"rgba(255,255,255,.09)",ac:"#e0a458"},
+  {n:"Laut dalam",bd:"radial-gradient(100% 80% at 85% 0%,#0f5161 0%,transparent 60%),radial-gradient(80% 60% at 0% 100%,#17335a 0%,transparent 62%),#061017",g:"13,17,26",tx:"#e8ecf3",mu:"#8b94a7",ln:"rgba(190,210,255,.10)",ac:"#8ea6de"},
+  {n:"Kertas pagi",bd:"radial-gradient(100% 70% at 0% 0%,#f6e2c2 0%,transparent 60%),radial-gradient(80% 60% at 100% 100%,#e3d6ef 0%,transparent 60%),#efebe4",g:"250,248,244",tx:"#1b1a18",mu:"#6c6861",ln:"rgba(40,30,10,.12)",ac:"#e5654b"},
+  {n:"Galeri",bd:"#111113",g:"20,20,24",tx:"#ececee",mu:"#9a9aa3",ln:"rgba(255,255,255,.09)",ac:"#e5654b"},
+  {n:"Kaca",bd:"linear-gradient(168deg,#17122b 0%,#33203f 42%,#7d4136 78%,#b7704a 100%)",g:"13,17,26",tx:"#e8ecf3",mu:"#b3a9c4",ln:"rgba(190,210,255,.12)",ac:"#c99ad0"},
+  {n:"Sunyi",bd:"#111113",g:"20,20,24",tx:"#ececee",mu:"#9a9aa3",ln:"rgba(255,255,255,.09)",ac:"#d8cfbf"}
+];
+const mock=$("mock");
+const setP=i=>{const p=PRESETS[i];for(const k of["bd","g","tx","mu","ln","ac"])mock.style.setProperty("--"+k,p[k]);
+  document.querySelectorAll("#presets button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j))};
+$("presets").innerHTML=PRESETS.map((p,i)=>`<button type="button" aria-pressed="${i===0}"><i style="background:${p.ac}"></i>${p.n}</button>`).join("");
+document.querySelectorAll("#presets button").forEach((b,i)=>b.addEventListener("click",()=>setP(i)));
+
+const SITES=[
+  ["YouTube","www.youtube.com","Sembunyikan iklan dan Shorts, lewati iklan video, Shorts jadi player biasa, kecepatan diingat per channel, 5 tata letak.","#ff4e45","▶"],
+  ["Instagram","www.instagram.com","Sembunyikan postingan promosi, saran akun, Reels, Stories, jumlah suka, dan promosi Threads.","#e1306c","◎"],
+  ["Threads","threads.com · threads.net","Kartu Hari Ini di kolom kanan, sembunyikan iklan, saran akun, dan angka suka, balas, repost.","#bdbdbd","@"],
+  ["Facebook","www.facebook.com","Sembunyikan postingan bersponsor, iklan kolom kanan, saran teman, Reels, dan Cerita.","#4c8bf5","f"],
+  ["WhatsApp Web","web.whatsapp.com","Mode Privasi, sembunyikan Status, Saluran, Komunitas, Meta AI, dan ajakan aplikasi.","#3ecf6e","✆"],
+  ["TikTok","www.tiktok.com","Lewati video bersponsor, sembunyikan angka, LIVE, Shop, drama pendek, dan koin. Studio dan Business tidak disentuh.","#25f4ee","♪"],
+  ["Telegram Web","web.telegram.org/k · /a","Mode Privasi, sembunyikan Cerita, saran, dan pesan bersponsor, plus cahaya ambien.","#2aabee","➤"],
+  ["Google Drive","drive.google.com","Mode Privasi untuk nama berkas dan pratinjau, sembunyikan tombol Gemini dan meteran penyimpanan.","#f7c948","△"]
+];
+$("sites").innerHTML=SITES.map(([n,d,t,c,g])=>`<article class="site" style="--c:${c}"><span class="glyph" aria-hidden="true">${g}</span><h3>${n}</h3><code>${d}</code><p>${t}</p></article>`).join("");
+
+/* studio demo */
+const prev=$("prev");
+const SURF=[["Grafit","20,20,24","#ececee","#9a9aa3","rgba(255,255,255,.09)",0],["Tinta","13,17,26","#e8ecf3","#8b94a7","rgba(190,210,255,.10)",0],["Lumut","19,24,18","#e9ede4","#949c8c","rgba(220,240,200,.09)",0],["Kertas","250,248,244","#1b1a18","#6c6861","rgba(40,30,10,.12)",1]];
+$("surf").innerHTML=SURF.map((s,i)=>`<button type="button" aria-pressed="${i===0}">${s[0]}</button>`).join("");
+document.querySelectorAll("#surf button").forEach((b,i)=>b.addEventListener("click",()=>{const s=SURF[i];
+  prev.style.setProperty("--g",s[1]);prev.style.setProperty("--tx",s[2]);prev.style.setProperty("--mu",s[3]);prev.style.setProperty("--ln",s[4]);prev.classList.toggle("light",!!s[5]);
+  document.querySelectorAll("#surf button").forEach((x,j)=>x.setAttribute("aria-pressed",i===j))}));
+const ACC=["#e0a458","#e5654b","#d8cfbf","#7fb7a4","#8ea6de","#c99ad0"];
+$("acc").innerHTML=ACC.map((c,i)=>`<button type="button" style="--c:${c}" aria-label="Aksen ${c}" aria-pressed="${i===0}"></button>`).join("");
+document.querySelectorAll("#acc button").forEach((b,i)=>b.addEventListener("click",()=>{prev.style.setProperty("--ac",ACC[i]);
+  document.querySelectorAll("#acc button").forEach((x,j)=>x.setAttribute("aria-pressed",i===j))}));
+$("blur").addEventListener("input",e=>{prev.style.setProperty("--blur",e.target.value+"px");$("blurv").textContent=e.target.value+"px"});
+$("rad").addEventListener("input",e=>{prev.style.setProperty("--rad",e.target.value+"px");$("radv").textContent=e.target.value+"px"});
+
+/* privacy demo */
+const MSGS=[["Rina","Besok jadi ketemu jam 4 di kafe dekat kampus?","13.02","#e5654b"],["Kelompok Desain","Andi: file revisinya sudah aku unggah ke folder","12.48","#7fb7a4"],["Ibu","Jangan lupa makan siang ya","12.10","#c99ad0"],["Bayu","Nomor rekening yang kemarin masih sama?","11.35","#8ea6de"],["Kantor Pajak","Pengingat: laporan tahunan jatuh tempo","09.20","#e0a458"]];
+$("msgs").innerHTML=MSGS.map(([n,m,t,c])=>`<div class="msg" tabindex="0"><span class="av" style="--c:${c}"></span><div><b>${n}</b><span>${m}</span></div><time>${t}</time></div>`).join("");
+$("priv").addEventListener("change",e=>$("chat").classList.toggle("blur",e.target.checked));
+
+/* focus demo */
+const USE=[["YouTube",64,60],["Instagram",18,30],["Threads",12,30],["TikTok",25,30],["WhatsApp",40,90]];
+let yt=60;
+const drawM=()=>{$("meters").innerHTML=USE.map(([n,u,b],i)=>{const cap=i?b:yt;return `<div class="meter${u>cap?" over":""}"><span>${n}</span><span class="track"><i style="width:${Math.min(100,u/cap*100)}%"></i></span><em>${u}/${cap}m</em></div>`}).join("")};
+drawM();
+$("snooze").addEventListener("click",()=>{yt+=10;drawM();$("remind").innerHTML=`<p>Oke, 10 menit lagi. Lumen akan mengingatkan lagi nanti.</p><p>Batas YouTube hari ini sekarang ${yt} menit.</p>`});
+$("close").addEventListener("click",()=>{$("remind").innerHTML=`<p>Tab ditutup. Selamat lanjut belajar desain.</p><p>Di Lumen sungguhan, tab situs itu benar-benar tertutup.</p>`});
+$("focus").addEventListener("change",e=>$("fbox").classList.toggle("on",e.target.checked));
+
+/* clock + greeting */
+const tick=()=>{const d=new Date(),h=d.getHours(),t=String(h).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  $("clock").textContent=t;$("clock2").textContent=t;
+  $("greet").textContent=h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam";
+  $("date").textContent=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"})};
+tick();setInterval(tick,10000);
+
+/* lumi */
+const pets=[...document.querySelectorAll(".pet")];
+const big=$("stage").querySelector(".pet");
+const MOODS=[["","Senang","Halo! Gerakkan kursor, aku ikut melihat."],["watch","Menonton","Ssst, videonya lagi seru."],["sleep","Tidur","Zzz… colek aku kalau perlu."],["hop","Lompat","Yeay! Niatmu tercapai hari ini."],["love","Sayang","Terima kasih sudah istirahat sebentar."],["worry","Khawatir","Sudah 80% dari batas hari ini, lho."]];
+const STATES=MOODS.map(m=>m[0]).filter(Boolean);
+$("moods").innerHTML=MOODS.map((m,i)=>`<button type="button" aria-pressed="${i===0}">${m[1]}</button>`).join("");
+const mood=i=>{big.classList.remove(...STATES);if(MOODS[i][0])big.classList.add(MOODS[i][0]);$("say").textContent=MOODS[i][2];
+  document.querySelectorAll("#moods button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j))};
+document.querySelectorAll("#moods button").forEach((b,i)=>b.addEventListener("click",()=>mood(i)));
+big.addEventListener("dblclick",()=>{$("say").textContent="Di Lumen sungguhan, klik dua kali membuka Studio."});
+big.addEventListener("click",()=>{if(big.classList.contains("hop"))return;big.classList.add("hop");setTimeout(()=>big.classList.remove("hop"),650)});
+addEventListener("pointermove",e=>{for(const p of pets){const r=p.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.45),m=Math.hypot(dx,dy)||1,k=Math.min(1,m/300)*1.6;
+  const eyes=p.querySelector(".eyes");if(eyes)eyes.style.transform=`translate(${dx/m*k}px,${dy/m*k}px)`}},{passive:true});
+const blink=()=>{for(const p of pets){p.classList.add("blink");setTimeout(()=>p.classList.remove("blink"),140)}setTimeout(blink,2600+Math.random()*3000)};
+setTimeout(blink,2000);
+}
+</script>
+</body>
+</html>
