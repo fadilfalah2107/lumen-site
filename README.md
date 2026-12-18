@@ -1,6 +1,6 @@
 # Website Lumen
 
-Website perkenalan **Lumen**, ekstensi Chrome yang membuat sepuluh situs harianmu lebih tenang: tema kaca, iklan dan distraksi disingkirkan, mode privasi, dan pengingat waktu harian yang tidak memaksa.
+Website perkenalan **Lumen**, ekstensi Chrome yang membuat dua belas situs harianmu lebih tenang: tema kaca, iklan dan distraksi disingkirkan, mode privasi, dan pengingat waktu harian yang tidak memaksa.
 
 **Buka situsnya: [fadilfalah2107.github.io/lumen-site](https://fadilfalah2107.github.io/lumen-site/)**
 
@@ -37,6 +37,8 @@ Lumen berjalan di Chrome, Edge, Brave, dan browser Chromium lain.
 | **Google Drive** | Mode Privasi untuk nama berkas dan pratinjau, sembunyikan tombol Gemini dan meteran penyimpanan |
 | **Twitch** | Kartu Hari Ini di beranda, hentikan siaran otomatis di beranda, iklan video dibisukan dan diredupkan, sembunyikan iklan bingkai, sorotan di atas chat, ajakan belanja, saran channel, dan jumlah penonton |
 | **Reddit** | Kartu Hari Ini dan Mode Fokus, sembunyikan postingan bersponsor, ajakan mendaftar, kolom kanan, dan angka upvote |
+| **Pinterest** | Kartu Hari Ini dan Mode Fokus, sembunyikan pin bersponsor dan jendela masuk saat belum masuk akun |
+| **Gmail** | Mode Privasi untuk pengirim dan subjek, sembunyikan angka belum dibaca, Kartu Hari Ini dan Mode Fokus di Kotak Masuk |
 
 ## Fitur utama
 
